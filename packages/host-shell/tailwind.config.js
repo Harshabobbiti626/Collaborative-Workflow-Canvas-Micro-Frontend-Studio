@@ -1,5 +1,5 @@
 /** @type {import('tailwindcss').Config} */
-module.exports = {
+export default {
   content: ['./src/**/*.{html,js,ts,jsx,tsx}', '../canvas-engine/src/**/*.{js,ts,jsx,tsx}', '../mfe-analytics/src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {

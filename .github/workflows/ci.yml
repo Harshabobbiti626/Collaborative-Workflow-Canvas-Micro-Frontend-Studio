@@ -27,14 +27,11 @@ jobs:
       - name: Install Dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build Shared Contracts
-        run: pnpm --filter @studio/shared-contracts run build
+      - name: Build All Monorepo Packages
+        run: pnpm run build
 
       - name: Typecheck Packages
         run: pnpm run typecheck
 
       - name: Run Test Suites
         run: pnpm run test
-
-      - name: Build All Monorepo Packages
-        run: pnpm run build
