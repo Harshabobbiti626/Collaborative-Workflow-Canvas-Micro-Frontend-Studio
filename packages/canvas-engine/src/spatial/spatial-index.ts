@@ -70,6 +70,40 @@ export class SpatialIndex {
     return results.map((r) => r.id);
   }
 
+  /**
+   * Benchmark utility: Generates N distributed nodes and measures spatial query latency
+   */
+  public benchmarkQuery(nodeCount: number, viewportBox: BoundingBox): { queryTimeMs: number; visibleCount: number } {
+    const generated: CanvasNode[] = [];
+    const gridSize = Math.ceil(Math.sqrt(nodeCount));
+
+    for (let i = 0; i < nodeCount; i++) {
+      generated.push({
+        id: `00000000-0000-4000-8000-${String(i).padStart(12, '0')}`,
+        type: 'workflow_step',
+        title: `Benchmark Node ${i}`,
+        position: { x: (i % gridSize) * 400, y: Math.floor(i / gridSize) * 200 },
+        dimension: { width: 220, height: 80 },
+        zIndex: 0,
+        status: 'idle',
+        ports: [],
+        data: {},
+        locked: false,
+      });
+    }
+
+    this.bulkLoad(generated);
+
+    const start = performance.now();
+    const visibleIds = this.searchViewport(viewportBox);
+    const duration = performance.now() - start;
+
+    return {
+      queryTimeMs: duration,
+      visibleCount: visibleIds.length,
+    };
+  }
+
   public clear(): void {
     this.tree.clear();
     this.itemMap.clear();

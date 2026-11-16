@@ -158,6 +158,16 @@ export class YjsCanvasStore {
     }
   }
 
+  public exportSnapshot(): Uint8Array {
+    return Y.encodeStateAsUpdate(this.doc);
+  }
+
+  public importSnapshot(snapshot: Uint8Array): void {
+    this.doc.transact(() => {
+      Y.applyUpdate(this.doc, snapshot, this.localOrigin);
+    }, this.localOrigin);
+  }
+
   public destroy(): void {
     this.listeners.clear();
     this.undoManager.destroy();
