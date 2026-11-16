@@ -9,8 +9,9 @@
   },
   "scripts": {
     "dev": "pnpm --parallel -r run dev",
-    "build": "pnpm -r run build",
-    "typecheck": "pnpm -r run typecheck",
+    "build:contracts": "pnpm --filter @studio/shared-contracts run build",
+    "build": "pnpm --filter @studio/shared-contracts run build && pnpm -r run build",
+    "typecheck": "pnpm --filter @studio/shared-contracts run build && pnpm -r run typecheck",
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "pnpm -r run lint"
