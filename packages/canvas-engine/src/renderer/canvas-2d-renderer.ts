@@ -217,7 +217,7 @@ export class Canvas2DRenderer {
 
     // Output port (right side)
     ctx.beginPath();
-    ctx.arc(x + width, y + height / 2, 5, 0, Math.PI * 2);
+    ctx.arc(x + width, y + height / 2, isHovered ? 6 : 5, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
 
@@ -226,6 +226,35 @@ export class Canvas2DRenderer {
     ctx.arc(x, y + height / 2, 5, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
+
+    // Visual connect affordance on hover
+    if (isHovered) {
+      // Pulsing halo around output handle
+      ctx.beginPath();
+      ctx.arc(x + width, y + height / 2, 10, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(99, 102, 241, 0.25)';
+      ctx.fill();
+      ctx.strokeStyle = '#a5b4fc';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Tooltip badge "Drag to connect"
+      if (zoom > 0.5) {
+        ctx.font = '500 10px Inter, system-ui, sans-serif';
+        const label = 'Drag to connect →';
+        const textWidth = ctx.measureText(label).width;
+        ctx.fillStyle = 'rgba(24, 24, 27, 0.92)';
+        ctx.strokeStyle = '#6366f1';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(x + width + 14, y + height / 2 - 11, textWidth + 14, 22, 6);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#e0e7ff';
+        ctx.fillText(label, x + width + 21, y + height / 2 + 3);
+      }
+    }
   }
 
   private static drawEdge(

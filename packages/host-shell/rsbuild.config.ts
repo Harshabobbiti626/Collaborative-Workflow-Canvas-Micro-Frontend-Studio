@@ -13,14 +13,17 @@ export default defineConfig({
       shared: {
         react: {
           singleton: true,
+          eager: true,
           requiredVersion: '^18.3.1',
         },
         'react-dom': {
           singleton: true,
+          eager: true,
           requiredVersion: '^18.3.1',
         },
         '@studio/shared-contracts': {
           singleton: true,
+          eager: true,
         },
       },
     }),
